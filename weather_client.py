@@ -10,6 +10,7 @@ class WeatherClient:
         url = f"{self.base_url}?q={name_of_city}&appid={self.api_key}&units=metric"
 
         try:
+
             response = requests.get(url)
 
             if response.status_code == 200:

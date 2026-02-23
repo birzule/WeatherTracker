@@ -1,14 +1,17 @@
-from weather_client import WeatherClient
+from weather_analyzer import WeatherAnalyzer
 
 def main():
-    client = WeatherClient()
-    city = "Paris"
-    print(f"Aducem datele pentru {city}")
-    weather_data = client.get_weather_for_city(city)
+    cities = ["Paris", "London", "Roma", "Bucharest", "Madrid", "Berlin", "Berna", "Sofia", "Belgrad", "Kiev", "Helsinki", "Copenhagen"]
+    analyzer = WeatherAnalyzer(cities)
+    clean_data = analyzer.fetch_all_data()
+    print("----Raport temperaturi Europa----")
+    for item in clean_data:
+        print(f"{item['oras']} | {item['temperatura']} grade C ({item['vremea']})")
 
-    if weather_data:
-        temperature = weather_data['main']['temp']
-        print(f"Succes! In {city} sunt {temperature} grade C.")
+    hottest_city = analyzer.get_hottest_city()
+    if hottest_city:
+        print(f"\nDestinatia recomandata in momentul de fata (cel mai cald): {hottest_city['oras']}")
+        print(f"Temperatura este de {hottest_city['temperatura']} grade C")
 
 if __name__ == "__main__":
     main()
